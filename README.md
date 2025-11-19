@@ -1,16 +1,98 @@
-# React + Vite
+Mini E-Commerce Website (Front-End Project)
+Project Overview
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a mini e-commerce web application built using React that consumes a public e-commerce API (Fake Store API
+). The project demonstrates the ability to structure a modern SPA (Single Page Application), fetch and manage remote data, implement shopping cart functionality, handle user interactions, and maintain global application state using Redux.
 
-Currently, two official plugins are available:
+Features
+1. Product Listing (/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Displays all products in a responsive grid (image, title, price).
 
-## React Compiler
+Search products by title and filter by category.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Shows loading indicators and handles fetch errors gracefully.
 
-## Expanding the ESLint configuration
+2. Product Detail (/product/:id)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Displays detailed product information: image(s), title, description, price, rating.
+
+“Add to Cart” functionality with quantity selection (1–5).
+
+3. Shopping Cart (/cart)
+
+Lists added items with thumbnail, title, unit price, quantity selector (1–10), and subtotal.
+
+Supports item removal and quantity updates.
+
+Displays grand total and “Proceed to Checkout” button.
+
+4. Checkout (/checkout)
+
+Shows order summary with total items and total price.
+
+Simple form with validation: Name, Email, Address.
+
+“Place Order” clears the cart and shows confirmation.
+
+5. Data Caching
+
+Product lists and details are cached in localStorage to reduce redundant API calls.
+
+6. State Management
+
+Global state management using Redux Toolkit.
+
+Handles cart state, product data, and UI state efficiently.
+
+Project Structure
+/src
+  /components   # Reusable UI components (ProductCard, Navbar, Loader, etc.)
+  /pages        # Page components (Home, ProductDetail, Cart, Checkout)
+  /redux        # Redux store and slices
+  /hooks        # Custom React hooks
+  /services     # API calls
+  /utils        # Helper functions
+  /router       # App routing
+
+Tech Stack
+
+Frontend: React, React Router, Redux Toolkit
+
+API: Fake Store API
+
+Styling: CSS Modules / Tailwind CSS (or your choice)
+
+State Management: Redux
+
+Package Manager: npm
+
+Setup & Running Locally
+
+Clone the repository:
+
+git clone https://github.com/<your-username>/<repo-name>.git
+cd <repo-name>
+
+
+Install dependencies:
+
+npm install
+
+
+Run the development server:
+
+npm run dev
+
+
+Open your browser and navigate to: http://localhost:5173/
+
+Bonus / Future Enhancements
+
+Dark mode toggle
+
+Persist cart across sessions
+
+Product sorting by price/rating
+
+Payment integration simulation
